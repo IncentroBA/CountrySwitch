@@ -4,18 +4,38 @@ export function preview({ showFlags }) {
     return (
         <div className="countryswitch mx-radiobuttons">
             <div className="form-control">
-                {displayFlags ? <span className="fp us"></span> : null}
+                {displayFlags ? (
+                    <span className="fp us"></span>
+                ) : (
+                    <svg
+                        className="countryswitch__globe"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                        <path d="M2 12h20"></path>
+                    </svg>
+                )}
                 &nbsp;
                 <span className="countryswitch__selected-code">EN</span>
-                <div className="countryswitch__chevron">
-                  <svg
-                      version="1.1"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 16 16"
-                  >
-                      <path d="M4,6l4,4l4-4H4z" />
-                  </svg>
-                </div>
+                <svg
+                    className="countryswitch__chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="m6 9 6 6 6-6"></path>
+                </svg>
             </div>
         </div>
     );

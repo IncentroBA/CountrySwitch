@@ -170,21 +170,42 @@ export const CountrySwitch = ({
     return (
       <div id={id} className={`countryswitch mx-radiobuttons ${widgetName} ${style}`}>
         <div className="form-control" tabIndex={tIndex} title={selectedOption && selectedOption.title}>
-          {displayFlags ? <span className={`fp ${selectedFlag}`}></span> : null}
-          {selectedShortCode ? <span className="countryswitch__selected-code">{selectedShortCode}</span> : null}
-          <div className="countryswitch__chevron">
+          {displayFlags ? (
+            <span className={`fp ${selectedFlag}`}></span>
+          ) : (
             <svg
-              version="1.1"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 16 16"
+              className="countryswitch__globe"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <path d="M4,6l4,4l4-4H4z" />
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
             </svg>
-          </div>
+          )}
+          {selectedShortCode ? <span className="countryswitch__selected-code">{selectedShortCode}</span> : null}
+          <svg
+            className="countryswitch__chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
         </div>
         <ul className="countryswitch__list">
           {options.map(option => {
             const optionId = `${radioGroupName}_${option.key}`;
+            const isSelected = Boolean(selectedOption && selectedOption.key === option.key);
 
             return (
               <li className={optionId} key={optionId}>
@@ -194,11 +215,25 @@ export const CountrySwitch = ({
                   name={radioGroupName}
                   value={option.key}
                   onChange={changeSelection}
-                  checked={Boolean(selectedOption && selectedOption.key === option.key)}
+                  checked={isSelected}
                 ></input>
                 <label className="control-label" htmlFor={optionId} title={option.title}>
                   {displayFlags ? <span className={`fp ${option.flag}`}></span> : null}
                   <span className="control-label-name">{option.label}</span>
+                  {isSelected ? (
+                    <svg
+                      className="countryswitch__check"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                  ) : null}
                 </label>
               </li>
             );
