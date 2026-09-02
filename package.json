@@ -1,7 +1,7 @@
 {
     "name": "countryswitch",
     "widgetName": "CountrySwitch",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Simple dropdown to select a country and display the flag",
     "copyright": "2026 Incentro International B.V.",
     "author": "Rob Duits",
@@ -23,11 +23,18 @@
     },
     "license": "Apache-2.0",
     "devDependencies": {
-        "@mendix/pluggable-widgets-tools": "^11.11.0"
+        "@mendix/pluggable-widgets-tools": "^11.12.0"
     },
     "dependencies": {
         "big.js": "^7.0.1",
         "classnames": "^2.5.1",
         "flagpack": "^1.0.5"
+    },
+    "allowScripts": {
+        "@parcel/watcher@2.5.6": true,
+        "core-js@3.42.0": true,
+        "fsevents@2.3.3": true,
+        "unrs-resolver@1.12.2": true,
+        "@swc/core@1.16.1": true
     }
 }

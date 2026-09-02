@@ -8,7 +8,7 @@ Dropdown with country flags
 With a global language select or when selecting a country for phone number(s).
 
 ### Limitations
-The country flags are based on underscore country codes, not like `"en_us"` and `"nl_nl"`. Use the following country codes:
+Flags come from [Flagpack](https://github.com/Yummygum/flagpack-core) country classes, not language codes. `"nl"` works because it is both the Dutch language and the Netherlands country. `"en"` does not, because there is no English country flag; English uses `"gb"` or `"us"`. Language codes such as `"en_US"` and `"nl_NL"` use the country part after the underscore. A bare `"en"` falls back to `"gb"`. Use the following country codes:
 
 `"ac", "ad", "ae", "af", "ag", "ai", "al", "am", "ao", "ar", "as",
   "at", "au", "aw", "ax", "az", "ba", "bb", "bd", "be", "bf", "bg", "bh", "bi",
@@ -33,7 +33,19 @@ The country flags are based on underscore country codes, not like `"en_us"` and 
   "za", "zm", "zw"`
 
 ## Configuration
-The list of countries is attached via enumeration value. You can set an onchange action.
+Configure **either** the enumeration **or** the language entity, not both. **Show flags** (default: yes) controls whether country flags are shown next to the selected value and in the options list.
+
+### Enumeration
+Bind an enumeration attribute with country codes. You can set an **On change** action.
+
+### Language entity
+Use this for the Mendix default language entity (`System.Language`). It works like the Combo Box language selector: the association is the current value, and **Code** is shown as a shortcode (`en_US` → `EN`).
+
+1. Set **Language source** to a list of language objects (for example a Database source on `System.Language`).
+2. Map **Code** to `System.Language.Code`. The closed dropdown and the options show shortcodes such as EN, NL, DE.
+3. Optionally map **Description** for the hover tooltip.
+4. Bind **Selected language** to the current language association (for example `User_Language/Language`).
+5. Optionally set **On language select** to an action that receives the selected language object (for example a nanoflow that changes the current user language).
 
 ## Development and contribution
 1. Install NPM package dependencies by using: `npm install`. If you use NPM v7.x.x, which can be checked by executing `npm -v`, execute: `npm install --legacy-peer-deps`.

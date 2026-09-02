@@ -49,15 +49,26 @@
 }
 
 .countryswitch__list .control-label {
+    align-items: center;
+    display: flex;
+    gap: 8px;
     margin-bottom: 0;
     margin-left: 0;
 }
 
+.countryswitch .form-control {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+}
+
 .countryswitch .form-control svg {
     height: 16px;
+    margin-left: auto;
     width: 16px;
 }
 
-.countryswitch .control-label-name {
-    margin-left: 8px;
+.countryswitch__selected-code {
+    line-height: 1;
 }
